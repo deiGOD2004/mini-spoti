@@ -1,0 +1,27 @@
+appId: com.manito.minispoti
+productName: Mini Spoti
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  - resources/**/*
+asarUnpack:
+  - resources/**
+npmRebuild: false
+win:
+  executableName: mini-spoti
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  artifactName: Mini-Spoti-Setup-${version}.${ext}
+portable:
+  artifactName: Mini-Spoti-Portable-${version}.${ext}
+publish: null
