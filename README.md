@@ -46,7 +46,7 @@ Si cambias el puerto en `SPOTIFY_REDIRECT_PORT`, cambia también la Redirect URI
 
 ## 3. Generar el instalador
 
-Cada tag `v*` que se sube a GitHub lanza el workflow [`release.yml`](.github/workflows/release.yml), que compila en Windows y publica el instalador y la portable en un Release. En local (en Windows):
+Al subir a `main` un cambio de `version` en `package.json`, el workflow [`release.yml`](.github/workflows/release.yml) compila en Windows y publica el instalador y la portable en un Release nuevo (`v<versión>`). En local (en Windows):
 
 ```bash
 npm run dist
