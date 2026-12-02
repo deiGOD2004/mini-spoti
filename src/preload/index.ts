@@ -16,6 +16,7 @@ const api: MiniApi = {
     status: () => ipcRenderer.invoke('auth:status'),
     login: () => ipcRenderer.invoke('auth:login'),
     logout: () => ipcRenderer.invoke('auth:logout'),
+    setClientId: (clientId) => ipcRenderer.invoke('auth:set-client-id', clientId),
     onChange: on('auth:changed')
   },
   spotify: {

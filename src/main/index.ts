@@ -13,8 +13,8 @@ import {
 import { join } from 'node:path'
 import icon from '../../resources/icon.png?asset'
 import type { AuthStatus, HttpMethod, Mode, Settings } from '../shared/types'
-import { initAuth, isLoggedIn, login, logout, onAuthChange } from './auth'
-import { loadConfig, type AppConfig } from './config'
+import { initAuth, isLoggedIn, login, logout, onAuthChange, setAuthConfig } from './auth'
+import { isValidClientId, loadConfig, saveClientId, type AppConfig } from './config'
 import { flushSettings, getSettings, loadSettings, updateSettings } from './settings'
 import { spotifyRequest } from './spotify'
 
@@ -33,6 +33,9 @@ let win: BrowserWindow | null = null
 let tray: Tray | null = null
 let config: AppConfig
 let quitting = false
+
+// Ruta fija para datos (token cifrado, ajustes, Client ID): %APPDATA%\mini-spoti
+app.setPath('userData', join(app.getPath('appData'), 'mini-spoti'))
 
 if (!app.requestSingleInstanceLock()) {
   app.quit()
@@ -290,6 +293,16 @@ function registerIpc(): void {
     }
   })
   ipcMain.handle('auth:logout', () => logout())
+  ipcMain.handle('auth:set-client-id', (_e, value: string) => {
+    const clientId = String(value ?? '').trim()
+    if (!isValidClientId(clientId)) {
+      return { ok: false, error: 'El Client ID son 32 caracteres hexadecimales' }
+    }
+    saveClientId(clientId)
+    config = loadConfig()
+    setAuthConfig(config)
+    return { ok: true }
+  })
 
   ipcMain.handle('spotify:request', (_e, method: HttpMethod, path: string, body?: unknown) =>
     spotifyRequest(method, String(path), body)

@@ -36,6 +36,7 @@ export interface MiniApi {
     status(): Promise<AuthStatus>
     login(): Promise<{ ok: boolean; error?: string }>
     logout(): Promise<void>
+    setClientId(clientId: string): Promise<{ ok: boolean; error?: string }>
     onChange(cb: (status: AuthStatus) => void): () => void
   }
   spotify: {

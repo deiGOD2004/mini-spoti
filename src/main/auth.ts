@@ -40,6 +40,11 @@ export function initAuth(cfg: AppConfig): void {
   refreshToken = readStoredToken()
 }
 
+export function setAuthConfig(cfg: AppConfig): void {
+  config = cfg
+  emit()
+}
+
 export const isLoggedIn = (): boolean => !!refreshToken
 
 export function onAuthChange(cb: () => void): void {
@@ -79,7 +84,7 @@ export function login(): Promise<void> {
 }
 
 async function runLogin(): Promise<void> {
-  if (!config.clientId) throw new Error('Falta SPOTIFY_CLIENT_ID en el archivo .env')
+  if (!config.clientId) throw new Error('Falta el Client ID de Spotify')
 
   const verifier = b64url(randomBytes(64))
   const challenge = b64url(createHash('sha256').update(verifier).digest())

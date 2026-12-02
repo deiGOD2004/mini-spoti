@@ -2,6 +2,26 @@
 
 Mini reproductor flotante de Spotify para Windows 11 (x64). Muestra solo tu biblioteca guardada: playlists, álbumes y canciones que te gustan.
 
+![Modo compacto](docs/screenshots/compact.png)
+
+![Modo expandido: biblioteca y canciones de una playlist](docs/screenshots/expanded.png)
+
+<sub>Capturas con datos ficticios.</sub>
+
+## Descargar
+
+En [Releases](../../releases/latest) están:
+- `Mini-Spoti-Setup-x.y.z.exe`: instalador.
+- `Mini-Spoti-Portable-x.y.z.exe`: versión portable, sin instalar.
+
+El ejecutable no está firmado, así que Windows SmartScreen puede avisar la primera vez ("Más información" → "Ejecutar de todas formas").
+
+La primera vez que abras la app te pedirá el **Client ID** de tu app de Spotify (ver paso 1):
+
+![Configurar Client ID](docs/screenshots/setup.png)
+
+Se guarda en `%APPDATA%\mini-spoti\.env`. No hace falta ningún secreto.
+
 ## 1. Crear la app en Spotify
 
 1. Entra a <https://developer.spotify.com/dashboard> y crea una app.
@@ -14,7 +34,7 @@ Requisitos actuales de Spotify (desde febrero de 2026, apps en modo desarrollo):
 - La cuenta dueña de la app necesita **Premium**, y controlar la reproducción también exige Premium.
 - Máximo 5 usuarios por app; si otra cuenta la va a usar, agrégala en **User Management**.
 
-## 2. Configurar
+## 2. Compilar desde el código (opcional)
 
 ```bash
 copy .env.example .env   # y pega tu Client ID en SPOTIFY_CLIENT_ID
@@ -24,7 +44,9 @@ npm run dev              # modo desarrollo
 
 Si cambias el puerto en `SPOTIFY_REDIRECT_PORT`, cambia también la Redirect URI en el dashboard.
 
-## 3. Generar el instalador (en Windows)
+## 3. Generar el instalador
+
+Cada tag `v*` que se sube a GitHub lanza el workflow [`release.yml`](.github/workflows/release.yml), que compila en Windows y publica el instalador y la portable en un Release. En local (en Windows):
 
 ```bash
 npm run dist
@@ -34,7 +56,7 @@ Genera en `dist/`:
 - `Mini-Spoti-Setup-1.0.0.exe` (instalador)
 - `Mini-Spoti-Portable-1.0.0.exe` (portable)
 
-El Client ID del `.env` queda incluido al compilar. También puedes poner un `.env` junto al `.exe` (o en `%APPDATA%\mini-spoti\`) y tiene prioridad.
+El Client ID del `.env` queda incluido al compilar. También puedes poner un `.env` junto al `.exe`, que tiene prioridad, o escribirlo en la app.
 
 ## Uso
 
